@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -13,16 +13,20 @@ import {
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
+import QRCode from "react-qr-code";
+
 export default function Cart() {
   const items = useSelector((state) => state.cart);
   const dispatch = useDispatch();
+
+  const [paymentMethod, setPaymentMethod] = useState("");
 
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
-  // Remove one item
+  // Remove item
   const handleRemove = (item) => {
     dispatch(
       removeFromCart({
@@ -56,11 +60,12 @@ export default function Cart() {
     }
   };
 
-  // Clear entire cart
+  // Clear cart
   const handleClear = () => {
     if (items.length === 0) return;
 
     dispatch(clearCart());
+    setPaymentMethod("");
     toast.warn("Your cart has been cleared!");
   };
 
@@ -170,7 +175,6 @@ export default function Cart() {
             <h2>Order total</h2>
 
             <div className="summary-row">
-
               <span>
                 Items (
                 {items.reduce((n, i) => n + i.quantity, 0)}
@@ -178,34 +182,75 @@ export default function Cart() {
               </span>
 
               <span>₹{total}</span>
-
             </div>
 
             <div className="summary-row">
-
               <span>Delivery</span>
 
               <span className="free-label">
                 Calculated at checkout
               </span>
-
             </div>
 
             <div className="summary-total">
-
               <span>Subtotal</span>
-
               <strong>₹{total}</strong>
+            </div>
+
+            {/* PAYMENT METHOD */}
+
+            <div className="payment-section">
+
+              <h3>Select Payment Method</h3>
+
+              <select
+                value={paymentMethod}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+              >
+                <option value="">Choose Payment Method</option>
+                <option value="upi">UPI Payment</option>
+                <option value="cod">Cash on Delivery</option>
+              </select>
+
+              {paymentMethod === "upi" && (
+                <div className="upi-payment">
+
+                  <h3>The Total Amount ₹{total.toFixed(2)}</h3>
+
+                  <h4>
+                    Scan UPI QR to Pay ₹{total.toFixed(2)}
+                  </h4>
+
+                  <div className="qr-container">
+                    <QRCode
+                      value={`upi://pay?pa=rishitach12@oksbi&pn=Food4U&am=${total.toFixed(2)}&cu=INR`}
+                      size={180}
+                    />
+                  </div>
+
+                  <p>UPI ID: rishitach12@oksbi</p>
+
+                </div>
+              )}
+
+              {paymentMethod === "cod" && (
+                <p>Cash on Delivery selected.</p>
+              )}
 
             </div>
 
             <button
               className="primary-btn checkout-btn"
-              onClick={() =>
-                alert(
-                  "Checkout is a demo. Connect a payment and order backend to accept orders."
-                )
-              }
+              onClick={() => {
+                if (!paymentMethod) {
+                  toast.info("Please select a payment method!");
+                  return;
+                }
+
+                toast.info(
+                  "Payment confirmation is not connected yet."
+                );
+              }}
             >
               Continue to checkout
             </button>
@@ -226,3 +271,4 @@ export default function Cart() {
     </section>
   );
 }
+

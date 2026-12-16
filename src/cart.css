@@ -1,0 +1,128 @@
+
+/* PAYMENT SECTION */
+
+.payment-section {
+  margin-top: 25px;
+  padding: 20px;
+  background: #fffaf5;
+  border: 1px solid #f0e5dc;
+  border-radius: 14px;
+}
+
+.payment-section > h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #29231f;
+}
+
+/* PAYMENT DROPDOWN */
+
+.payment-section select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #e4d8ce;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #29231f;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.payment-section select:focus {
+  border-color: #d97736;
+}
+
+/* UPI PAYMENT */
+
+.upi-payment {
+  margin-top: 22px;
+  text-align: center;
+  animation: paymentFade 0.4s ease;
+}
+
+.upi-payment h3 {
+  font-size: 18px;
+  color: #29231f;
+  margin-bottom: 12px;
+}
+
+.upi-payment h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #66584e;
+  margin-bottom: 15px;
+}
+
+/* QR CODE CONTAINER */
+
+.qr-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #eee3d9;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.qr-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* UPI ID */
+
+.upi-payment p {
+  margin-top: 13px;
+  font-size: 13px;
+  color: #75665c;
+  font-weight: 500;
+}
+
+/* CASH ON DELIVERY */
+
+.payment-section > p {
+  margin-top: 15px;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 8px;
+  color: #3c7651;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ANIMATION */
+
+@keyframes paymentFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+  .payment-section {
+    padding: 15px;
+  }
+
+  .upi-payment h3 {
+    font-size: 16px;
+  }
+
+  .qr-container {
+    padding: 12px;
+  }
+}

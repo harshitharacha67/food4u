@@ -1,4 +1,6 @@
 import React from "react";
+import Desserts from "./desserts";
+import Drinks from "./drinks";
 import { BrowserRouter, NavLink, Route, Routes, Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import Home from "./home.jsx";
@@ -41,10 +43,17 @@ function App() {
   const cartItems = useSelector(state => state.cart);
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const links = [
-    ["/home", "Home"], ["/aboutus", "About Us"], ["/veg", "Veg"],
-    ["/nonveg", "Non-Veg"], ["/cart", "Cart"], ["/login", "Login"],
-    ["/signup", "Sign Up"], ["/contact", "Contact Us"]
-  ];
+  ["/home", "Home"],
+  ["/aboutus", "About Us"],
+  ["/veg", "Veg"],
+  ["/nonveg", "Non-Veg"],
+  ["/desserts", "Desserts"],
+  ["/drinks", "Drinks"],
+  ["/cart", "Cart"],
+  ["/login", "Login"],
+  ["/signup", "Sign Up"],
+  ["/contact", "Contact Us"]
+];
   return <BrowserRouter>
     <div className="app-shell">
       <header className="site-header">
@@ -67,6 +76,8 @@ function App() {
           <Route path="/signup" element={<AuthPage signup />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/home" replace />} />
+          <Route path="/desserts" element={<Desserts />} />
+          <Route path="/drinks" element={<Drinks />} />
         </Routes>
       </main>
       <footer className="site-footer"><div><strong>Food4U</strong><p>Your cravings, delivered.</p></div><span>© 2026 Food4U. Made for food lovers.</span></footer>
