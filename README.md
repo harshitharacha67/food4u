@@ -17,32 +17,12 @@ Food4U is a React + Vite frontend with an Express API backend. The original Food
 - Node.js 18 or newer
 - npm
 
-## Run locally
-
-1. Open a terminal in this project folder.
-2. Install packages:
-
-   ```bash
-   npm install
-   ```
-
-3. Copy `.env.example` to `.env` and change `JWT_SECRET` to a long random value.
-4. Start the frontend and backend together:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open `http://localhost:5173`.
-
-The frontend runs on port 5173 and the API runs on port 5000. Vite forwards `/api` requests to the backend.
+## Run it through the link
+  https://food4u-two.vercel.app
 
 ## Production build
 
-```bash
-npm run build
-npm run server
-```
+https://food4u-two.vercel.app
 
 The Express server serves the built frontend from `dist` and the API from `/api`.
 
