@@ -1,58 +1,95 @@
 
-/* UPI PAYMENT OPTION */
+/* =====================================
+   UPI PAYMENT OPTION
+===================================== */
 
 .payment-choice {
-  margin-top: 18px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eae6df;
 }
 
 .payment-choice h3 {
-  margin-bottom: 10px;
+  margin-bottom: 14px;
+  color: #29231f;
+  font-size: 17px;
 }
 
 .payment-option {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin: 10px 0;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid #e5e1da;
+  border-radius: 8px;
+  background: #fff;
   cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.payment-option:hover {
+  border-color: #34483b;
+  background: #f8faf7;
 }
 
 .payment-option input {
   width: auto;
+  margin: 0;
   accent-color: #34483b;
+  cursor: pointer;
 }
 
-/* UPI DETAILS */
+/* =====================================
+   UPI DETAILS
+===================================== */
 
 .upi-details {
-  margin-top: 15px;
-  padding: 16px;
+  margin-top: 16px;
+  padding: 18px;
   border: 1px solid #e5e1da;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #faf8f5;
+  animation: upiFadeIn 0.3s ease;
 }
 
-/* QR CODE */
+@keyframes upiFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   QR CODE
+===================================== */
 
 .upi-qr-block {
-  margin: 18px 0;
+  margin: 20px 0;
   text-align: center;
 }
 
 .upi-qr-block h4 {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   color: #29231f;
   font-size: 16px;
+  font-weight: 600;
 }
 
 .upi-qr-frame {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  padding: 14px;
-  background: white;
+  padding: 16px;
+  background: #fff;
   border: 1px solid #e5e1da;
-  border-radius: 12px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .upi-qr-frame svg {
@@ -63,40 +100,72 @@
 }
 
 .upi-qr-caption {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 12px;
   color: #75665c;
+  line-height: 1.6;
 }
 
-/* UPI ID */
+/* =====================================
+   UPI ID
+===================================== */
 
 .upi-id-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  padding: 10px 0;
+  padding: 14px 0;
+  border-top: 1px solid #e5e1da;
+  border-bottom: 1px solid #e5e1da;
+}
+
+.upi-id-row strong {
+  color: #29231f;
+  font-size: 14px;
+  word-break: break-word;
 }
 
 .copy-upi-btn {
-  padding: 8px 12px;
+  padding: 9px 14px;
   border: 1px solid #34483b;
-  border-radius: 7px;
-  background: white;
+  border-radius: 8px;
+  background: #fff;
   color: #34483b;
   cursor: pointer;
+  font-size: 13px;
   font-weight: 600;
+  transition: all 0.25s ease;
 }
 
 .copy-upi-btn:hover {
   background: #34483b;
-  color: white;
+  color: #fff;
 }
 
+.copy-upi-btn:active {
+  transform: scale(0.97);
+}
+
+/* =====================================
+   CHECKOUT HINT
+===================================== */
+
 .checkout-hint {
+  margin: 10px 0;
   font-size: 12px;
   color: #8a5b37;
+  line-height: 1.6;
+}
+
+/* =====================================
+   CHECKOUT BUTTON
+===================================== */
+
+.checkout-btn {
+  width: 100%;
+  transition: all 0.25s ease;
 }
 
 .checkout-btn:disabled {
@@ -104,13 +173,69 @@
   cursor: wait;
 }
 
+/* =====================================
+   CART INPUT FIELDS
+===================================== */
+
+.cart-page .payment-section input:not([type="radio"]),
+.cart-page .payment-section textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0 14px;
+  border: 1px solid #dedbd5;
+  border-radius: 8px;
+  background: #fff;
+  color: #29231f;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.cart-page .payment-section input:focus,
+.cart-page .payment-section textarea:focus {
+  border-color: #34483b;
+  box-shadow: 0 0 0 3px rgba(52, 72, 59, 0.08);
+}
+
+.cart-page .payment-section textarea {
+  resize: vertical;
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
 @media (max-width: 480px) {
+  .upi-details {
+    padding: 13px;
+  }
+
+  .upi-qr-frame {
+    padding: 12px;
+  }
+
   .upi-qr-frame svg {
     width: 180px;
   }
 
-  .upi-details {
-    padding: 12px;
+  .upi-id-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .copy-upi-btn {
+    width: 100%;
+  }
+
+  .payment-option {
+    padding: 11px;
+  }
+
+  .checkout-hint {
+    font-size: 11px;
   }
 }
 
