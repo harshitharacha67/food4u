@@ -11,6 +11,12 @@ import { readDb, writeDb } from './db.js';
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
 const JWT_SECRET = process.env.JWT_SECRET || 'local-development-secret-change-before-deploy';
+const UPI_ID = process.env.VITE_UPI_ID || '';
+const PLATFORM_FEE = 5;
+const COUPONS = {
+  FOOD10: (subtotal) => subtotal * 0.1,
+  WELCOME50: (subtotal) => Math.min(50, subtotal)
+};
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 app.use(cors({ origin: CLIENT_ORIGIN.split(',').map((x) => x.trim()), credentials: true }));
 app.use(express.json({ limit: '1mb' }));
@@ -68,7 +74,7 @@ app.post('/api/orders', requireAuth, (req, res) => {
   if (!Array.isArray(items) || items.length === 0) return res.status(400).json({ message: 'Your cart is empty.' });
   if (!String(address || '').trim() || String(address).trim().length < 8) return res.status(400).json({ message: 'Please enter a complete delivery address.' });
   if (!/^[0-9+()\-\s]{10,16}$/.test(String(phone || '').trim())) return res.status(400).json({ message: 'Please enter a valid phone number.' });
-  if (!['cod', 'upi'].includes(paymentMethod)) return res.status(400).json({ message: 'Please choose a supported payment method.' });
+  if (!['cod', 'upi'].includes(paymentMethod) || (paymentMethod === 'upi' && !UPI_ID)) return res.status(400).json({ message: 'Please choose a supported payment method.' });
   const cleanUpiReference = String(req.body.upiReference || '').trim();
   if (paymentMethod === 'upi' && (cleanUpiReference.length < 6 || cleanUpiReference.length > 50)) {
     return res.status(400).json({ message: 'Enter a valid UPI transaction reference number after paying.' });
@@ -86,8 +92,12 @@ app.post('/api/orders', requireAuth, (req, res) => {
   if (cleanItems.some((item) => !item.name || menuPrices[`${item.category}:${item.id}`] !== item.price || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 50)) {
     return res.status(400).json({ message: 'One or more cart items are invalid. Please refresh your menu and try again.' });
   }
-  const total = cleanItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const order = { id: `F4U-${Date.now().toString(36).toUpperCase()}`, userId: req.user.id, items: cleanItems, total, address: String(address).trim(), phone: String(phone).trim(), paymentMethod, upiId: paymentMethod === 'upi' ? 'rishitach12@oksbi' : null, upiReference: paymentMethod === 'upi' ? cleanUpiReference : null, paymentStatus: paymentMethod === 'upi' ? 'Pending manual verification' : 'Cash on Delivery', status: 'Placed', createdAt: new Date().toISOString() };
+  const couponCode = String(req.body.couponCode || '').trim().toUpperCase();
+  if (couponCode && !Object.hasOwn(COUPONS, couponCode)) return res.status(400).json({ message: 'Invalid coupon code.' });
+  const subtotal = cleanItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const discount = couponCode ? Number(COUPONS[couponCode](subtotal).toFixed(2)) : 0;
+  const total = Number((subtotal + PLATFORM_FEE - discount).toFixed(2));
+  const order = { id: `F4U-${Date.now().toString(36).toUpperCase()}`, userId: req.user.id, items: cleanItems, subtotal, platformFee: PLATFORM_FEE, couponCode: couponCode || null, discount, total, address: String(address).trim(), phone: String(phone).trim(), paymentMethod, upiId: paymentMethod === 'upi' ? UPI_ID : null, upiReference: paymentMethod === 'upi' ? cleanUpiReference : null, paymentStatus: paymentMethod === 'upi' ? 'Pending manual verification' : 'Cash on Delivery', status: 'Placed', createdAt: new Date().toISOString() };
   const db = readDb();
   db.orders.push(order);
   writeDb(db);

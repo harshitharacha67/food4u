@@ -27,7 +27,7 @@ Food4U is a full-stack food ordering web app built with React and Express. Custo
 | Email | EmailJS |
 | Build tool | Vite |
 
-## Run Locally
+## Try It Online
 
 https://food4u-two.vercel.app/home
 
@@ -62,6 +62,7 @@ food4u/
 ## Known Limitations
 
 - Data is stored in a JSON file, so it is suitable for a demo but not for production.
+- UPI payments appear only when the `VITE_UPI_ID` environment variable is set.
 - UPI payments are not verified automatically. The customer enters a transaction reference, which must be checked manually.
 
 ## Future Improvements

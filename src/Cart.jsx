@@ -35,7 +35,7 @@ export default function Cart({ user }) {
   const [showSuccess, setShowSuccess] = useState(false);
   const [successOrderId, setSuccessOrderId] = useState("");
 
-  const upiId = "rishitach12@oksbi";
+  const upiId = import.meta.env.VITE_UPI_ID || "";
 
   const subtotal = items.reduce(
     (sum, item) => sum + Number(item.price) * item.quantity,
@@ -494,15 +494,17 @@ export default function Cart({ user }) {
                   Cash on Delivery
                 </label>
 
-                <label className="payment-option">
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    checked={paymentMethod === "upi"}
-                    onChange={() => setPaymentMethod("upi")}
-                  />
-                  Pay using UPI
-                </label>
+                {upiId && (
+                  <label className="payment-option">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      checked={paymentMethod === "upi"}
+                      onChange={() => setPaymentMethod("upi")}
+                    />
+                    Pay using UPI
+                  </label>
+                )}
 
                 {paymentMethod === "upi" && (
                   <div className="upi-details">
