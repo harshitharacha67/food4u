@@ -1,51 +1,76 @@
-# Food4U — Full-stack food ordering app
+# Food4U
 
-Food4U is a React + Vite frontend with an Express API backend. The original Food4U visual theme and page styles are retained, with small additions for the logout button, form feedback and checkout fields.
+Food4U is a full-stack food ordering web app built with React and Express. Customers can browse the menu, create an account, apply coupons and place orders with cash on delivery or UPI.
+
+**Live site:** https://food4u-two.vercel.app
 
 ## Features
 
-- Home, About Us, Veg, Non-Veg, Desserts and Drinks pages
-- Responsive menu cards and add-to-cart buttons
-- Redux cart with browser refresh persistence
-- Backend registration and login (bcrypt password hashing + JWT sessions)
-- Authenticated Cash on Delivery orders saved by the backend
-- Contact form messages saved by the backend
-- Order history API endpoint (`GET /api/orders/mine`)
+- **Menu:** separate pages for veg, non-veg, desserts and drinks
+- **Shopping cart:** managed with Redux Toolkit and kept after a page refresh
+- **User accounts:** sign up and log in with bcrypt password hashing and JWT sessions
+- **Checkout:** cash on delivery, or UPI payment by QR code
+- **Coupons:** discount codes applied in the cart
+- **Order confirmation:** confirmation emails sent through EmailJS
+- **Server-side checks:** the API validates item prices, quantities and contact details
+- **Contact form:** messages are saved by the backend
+- **Responsive design:** works on phones and desktops
 
-## Requirements
+## Tech Stack
 
-- Node.js 18 or newer
-- npm
+| Area | Technologies |
+|---|---|
+| Frontend | React, React Router, Redux Toolkit, CSS |
+| Backend | Node.js, Express |
+| Authentication | JWT, bcrypt |
+| Storage | JSON file |
+| Email | EmailJS |
+| Build tool | Vite |
 
-## Run it through the link
-  https://food4u-two.vercel.app
+## Run Locally
 
-## Production build
+https://food4u-two.vercel.app/home
 
-https://food4u-two.vercel.app
+## API Endpoints
 
-The Express server serves the built frontend from `dist` and the API from `/api`.
+| Method | Endpoint | Description | Login required |
+|---|---|---|---|
+| GET | `/api/health` | Check that the API is running | No |
+| POST | `/api/auth/register` | Create an account | No |
+| POST | `/api/auth/login` | Log in | No |
+| GET | `/api/auth/me` | Get the current user | Yes |
+| POST | `/api/orders` | Place an order | Yes |
+| GET | `/api/orders/mine` | Get the user's orders | Yes |
+| POST | `/api/contact` | Send a message | No |
 
-## API endpoints
+## Project Structure
 
-- `GET /api/health`
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/me` (Bearer token)
-- `POST /api/orders` (Bearer token; Cash on Delivery)
-- `GET /api/orders/mine` (Bearer token)
-- `POST /api/contact`
+```
+food4u/
+├── server/
+│   ├── index.js       # Express API
+│   └── db.js          # JSON file storage
+├── src/
+│   ├── App.jsx        # Routes and navigation
+│   ├── Cart.jsx       # Cart, coupons and checkout
+│   ├── CartSlice.js   # Redux cart state
+│   ├── api.js         # API requests and login session
+│   └── ...            # Menu, login and other pages
+└── .env.example       # Sample environment variables
+```
 
-## Important production notes
+## Known Limitations
 
-This package uses a JSON file at `server/data/db.json` for simple local development. It is not a suitable persistent database for serverless deployments or multi-instance production hosting. Use PostgreSQL, MongoDB Atlas or another managed database before public production deployment. Set a strong `JWT_SECRET`, configure HTTPS and restrict CORS to the real frontend origin.
+- Data is stored in a JSON file, so it is suitable for a demo but not for production.
+- UPI payments are not verified automatically. The customer enters a transaction reference, which must be checked manually.
 
-Cash on Delivery is implemented. Online UPI/card payment is intentionally not represented as complete: it requires a real payment gateway account, server-side payment verification and webhook configuration.
+## Future Improvements
 
+- Move data storage to MongoDB
+- Add an order history page and order tracking
+- Integrate a payment gateway with automatic verification
 
-## UPI payments
-Checkout supports Cash on Delivery and manual UPI payments to `rishitach12@oksbi`.
-For UPI, the customer pays in their UPI app, enters the transaction reference/UTR,
-and the order is saved with payment status `Pending manual verification`.
-The app does not automatically verify UPI transfers. Confirm the payment in the
-recipient bank/UPI app before treating an order as paid.
+## Author
+
+**Harshitha Racha**
+GitHub: [@harshitharacha67](https://github.com/harshitharacha67)
